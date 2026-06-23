@@ -1,8 +1,22 @@
 # MissionDesk AI
 
-**An AI service desk cockpit that turns IT tickets into triage, fixes, SOPs, escalation decisions, metrics, and audit trails.**
+**AI Service Desk Cockpit** — by [Edward Stone](https://overlord559.github.io/Edward.website/)
 
-MissionDesk AI is a portfolio-grade standalone demo built by **Edward Stone** to prove practical AI automation for real IT support workflows — without a backend, external APIs, or live user data.
+MissionDesk AI turns IT support tickets into triage, fixes, SOP drafts, escalation decisions, metrics, and audit trails — built from real Tier 1 workflows across Microsoft 365, Windows, Active Directory, VPN, printers, and knowledge-base operations.
+
+Visual identity aligned with the [Edward Stone portfolio](https://overlord559.github.io/Edward.website/) — dark operator dossier aesthetic, ES monogram nav, dossier section numbering, ember signal accents.
+
+---
+
+## Portfolio card copy
+
+**Project 04 — MissionDesk AI**
+
+AI service-desk cockpit for triaging IT tickets, drafting fixes, generating SOPs, and tracking recurring support issues.
+
+**Tags:** React · TypeScript · Tailwind · AI Triage · IT Support · SOP Automation · Audit Trail
+
+**Short description:** MissionDesk AI turns messy IT tickets into structured triage, resolution steps, escalation decisions, SOP drafts, and support analytics. Built from real Tier 1 workflows: Microsoft 365, Windows troubleshooting, VPN, account access, printer issues, and user support. Every AI recommendation includes a human approval trail.
 
 ---
 
