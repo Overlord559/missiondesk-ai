@@ -17,28 +17,28 @@ function App() {
   const selectedTicket = tickets.find((t) => t.id === selectedId) ?? tickets[0];
 
   return (
-    <div className="min-h-screen bg-[var(--obsidian)]">
+    <div className="min-h-screen bg-[var(--background)]">
       <DashboardHero />
 
       <main
         id="screenshot-full-dashboard"
-        className="mx-auto max-w-[var(--maxw)] space-y-6 px-5 pb-10 pt-8 sm:px-8"
+        className="mx-auto max-w-[var(--maxw)] space-y-5 px-5 pb-10 pt-6 sm:px-8"
       >
         <section id="screenshot-metrics">
-          <SectionHead index="05" title="Metrics / Audit" tag="Decision cockpit" className="mb-4" />
+          <SectionHead index="01" title="Support Metrics" tag="7-day window" className="mb-3" />
           <SupportMetrics metrics={supportMetrics} />
         </section>
 
         <PanelCard
           id="screenshot-command-center"
           sectionIndex="02"
-          sectionTag="Operator"
+          sectionTag="Active queue"
           title="Ticket Command Center"
           subtitle="Select a ticket — triage, resolution, SOP, escalation, and audit panels update together"
         >
-          <div className="grid gap-5 lg:grid-cols-12 lg:gap-4">
+          <div className="grid gap-4 lg:grid-cols-12">
             <div className="lg:col-span-3">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--haze-dim)]">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
                 Queue · {tickets.length} open
               </p>
               <TicketList
@@ -48,25 +48,25 @@ function App() {
               />
             </div>
             <div className="lg:col-span-5">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--haze-dim)]">
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
                 Ticket detail
               </p>
-              <div className="rounded border border-[var(--line)] bg-[var(--steel)]/30 p-4">
+              <div className="rounded-md border border-[var(--border)] bg-[var(--surface-alt)] p-4">
                 <TicketDetail ticket={selectedTicket} />
               </div>
             </div>
             <div id="screenshot-ai-triage" className="lg:col-span-4">
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--signal)]">
-                03 — AI Triage
+              <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--primary)]">
+                AI Triage
               </p>
-              <div className="rounded border border-[var(--signal)]/25 bg-[var(--signal-soft)] p-4 ring-1 ring-[var(--signal)]/10">
+              <div className="rounded-md border border-[var(--primary)]/20 bg-[var(--primary-soft)] p-4 ring-1 ring-[var(--primary)]/10">
                 <AITriage ticket={selectedTicket} />
               </div>
             </div>
           </div>
         </PanelCard>
 
-        <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
+        <div className="grid gap-5 sm:gap-5 lg:grid-cols-2">
           <PanelCard
             title="Resolution Draft"
             subtitle="End-user instructions paired with technician runbook notes"
@@ -75,8 +75,8 @@ function App() {
           </PanelCard>
           <PanelCard
             id="screenshot-sop-builder"
-            sectionIndex="04"
-            sectionTag="Shipped"
+            sectionIndex="03"
+            sectionTag="Knowledge base"
             title="SOP Builder"
             subtitle="Standard operating procedure generated from ticket pattern"
           >
@@ -84,7 +84,7 @@ function App() {
           </PanelCard>
         </div>
 
-        <div id="screenshot-sop-audit" className="grid gap-5 sm:gap-6 lg:grid-cols-2">
+        <div id="screenshot-sop-audit" className="grid gap-5 sm:gap-5 lg:grid-cols-2">
           <PanelCard
             title="Escalation Engine"
             subtitle="Recommended routing path with policy-aware options"
@@ -100,9 +100,9 @@ function App() {
         </div>
       </main>
 
-      <footer className="border-t border-[var(--line)] py-5">
-        <p className="text-center font-mono text-[11px] tracking-wide text-[var(--haze-dim)]">
-          MissionDesk AI · Edward Stone · portfolio demo · local mock data only
+      <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-4">
+        <p className="text-center text-xs text-[var(--text-muted)]">
+          MissionDesk AI · Internal preview · Mock data only · No external services
         </p>
       </footer>
     </div>

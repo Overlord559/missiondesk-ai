@@ -8,7 +8,7 @@ interface EscalationEngineProps {
 export function EscalationEngine({ ticket }: EscalationEngineProps) {
   return (
     <div className="space-y-3">
-      <p className="text-sm text-[var(--haze)]">
+      <p className="text-sm text-[var(--text-muted)]">
         AI recommendation based on urgency, category, and historical resolution patterns.
       </p>
       <div className="grid gap-2 sm:grid-cols-2">
@@ -19,7 +19,7 @@ export function EscalationEngine({ ticket }: EscalationEngineProps) {
               <div className="flex items-center justify-between">
                 <span>{option}</span>
                 {isActive && (
-                  <span className="rounded bg-[var(--signal-soft)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--signal)]">
+                  <span className="rounded bg-[var(--surface)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[var(--text-muted)]">
                     Selected
                   </span>
                 )}

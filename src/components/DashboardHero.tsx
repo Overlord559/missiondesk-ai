@@ -1,70 +1,60 @@
+import { AppHeader } from './AppHeader';
 import { MissionDeskVisual } from './MissionDeskVisual';
-import { PortfolioNav } from './PortfolioNav';
-import { SectionHead } from './SectionHead';
 
-const PROOF_STRIP = [
-  '1,000+ ServiceNow-style incidents modeled',
+const CAPABILITIES = [
+  'Structured triage & escalation',
+  'SOP generation & audit trails',
   'Microsoft 365 / Windows / AD workflows',
-  'SOP + KB automation',
-  'Human-in-the-loop AI',
-  'Audit-ready support operations',
+  'Human-in-the-loop review',
 ] as const;
 
 export function DashboardHero() {
   return (
     <div id="screenshot-hero">
-      <PortfolioNav />
+      <AppHeader />
 
-      <section className="relative overflow-hidden border-b border-[var(--line)]">
-        <div
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[var(--navy)]/80 via-[var(--obsidian)] to-[var(--obsidian)]"
-          aria-hidden
-        />
-
-        <div className="relative mx-auto max-w-[var(--maxw)] px-5 py-10 sm:px-8 sm:py-14 lg:py-16">
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+      <section className="border-b border-[var(--border)] bg-[var(--surface)]">
+        <div className="mx-auto max-w-[var(--maxw)] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
+          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
             <div className="min-w-0">
-              <p className="mb-4 inline-flex items-center gap-2 font-mono text-xs tracking-wide text-[var(--haze)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--signal)] shadow-[0_0_8px_var(--signal-glow)]" />
-                Decision cockpit · Portfolio project 04
-              </p>
-
-              <SectionHead index="01" title="Overview" tag="Operator" className="mb-5" />
-
-              <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[var(--paper)] sm:text-4xl lg:text-[2.65rem]">
+              <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-4xl">
                 MissionDesk AI
               </h1>
-              <p className="mt-2 font-display text-lg text-[var(--signal)] sm:text-xl">
+              <p className="mt-1 text-lg font-medium text-[var(--primary)] sm:text-xl">
                 AI Service Desk Cockpit
               </p>
 
-              <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-[var(--haze)] sm:text-base">
-                MissionDesk AI turns IT support tickets into triage, fixes, SOP drafts, escalation
-                decisions, metrics, and audit trails — built from real Tier 1 workflows across
-                Microsoft 365, Windows, Active Directory, VPN, printers, and knowledge-base
-                operations.
+              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--text)] sm:text-base">
+                MissionDesk AI turns IT support tickets into structured triage, resolution steps,
+                SOP drafts, escalation decisions, support metrics, and audit trails.
+              </p>
+
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
+                Built as a portfolio-grade product demo modeled on real Tier 1 support workflows
+                across Microsoft 365, Windows, Active Directory, VPN, printers, and
+                knowledge-base operations.
               </p>
 
               <div
                 role="note"
-                className="mt-6 rounded border border-[var(--signal)]/30 bg-[var(--signal-soft)] px-4 py-3"
+                className="mt-5 rounded-md border border-[var(--primary)]/20 bg-[var(--primary-soft)] px-4 py-3"
               >
-                <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--signal)]">
-                  Local mock-data demo
+                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">
+                  Mock-data demo only
                 </p>
-                <p className="mt-1 text-sm text-[var(--paper)]/85">
+                <p className="mt-1 text-sm text-[var(--text)]">
                   No real user data. No external AI calls. No API keys.
                 </p>
               </div>
 
-              <ul className="proof-strip mt-6" aria-label="Capabilities demonstrated">
-                {PROOF_STRIP.map((item) => (
+              <ul className="capability-strip mt-5" aria-label="Product capabilities">
+                {CAPABILITIES.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="relative lg:pt-6">
+            <div className="relative lg:pt-2">
               <MissionDeskVisual />
             </div>
           </div>

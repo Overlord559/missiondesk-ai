@@ -8,20 +8,33 @@
 
 ## Current app status
 
-MissionDesk AI v1.2 — **portfolio visual alignment complete, ready for local launch + screenshots**.
+MissionDesk AI v1.3 — **enterprise product UI refactor complete, ready for local launch + screenshots**.
 
 | Area | Status |
 |------|--------|
 | Core dashboard | Complete — 7 tickets, all panels interactive |
-| Portfolio visual identity | Complete — Edward.website palette, fonts, ES nav, section numbering |
-| Hero visual asset | Complete — CSS-built `MissionDeskVisual` preview frame |
-| Hero / product copy | Complete — Tier 1 workflow story, trust note, proof strip |
+| Product visual identity | Complete — light enterprise console, MD product header |
+| Semantic color system | Complete — green success, red danger, amber warning, blue primary |
+| Hero / product copy | Complete — product-first overview, mock-data trust note |
 | Screenshot anchors | Complete — all `#screenshot-*` ids preserved |
 | Mobile layout | Responsive — stacked columns, scrollable queue |
 | Project OS docs | Complete |
 | GitHub | Not published yet |
 | Deploy | Not deployed yet |
 | Portfolio integration | Card copy ready — not embedded yet |
+
+---
+
+## What changed (enterprise UI refactor)
+
+- **Removed personal branding from in-app header** — no ES monogram, Edward Stone, or Developer · AI Builder in product UI
+- **New `AppHeader`** — MissionDesk AI + AI Service Desk Cockpit; status pills: Mock Data Demo, Live Triage, Internal Preview
+- **Light enterprise theme** — `#f4f7fb` background, white panels, slate borders, restrained shadows
+- **Semantic colors** — urgency, metrics, escalation, audit trail, confidence score use green/amber/red/blue consistently
+- **Hero reworked** — product overview copy; portfolio framing moved to secondary line only
+- **Removed dossier/portfolio language** — no "Decision cockpit", "Operator", "Portfolio project 04" in UI
+- **Deleted `PortfolioNav.tsx`** — replaced by `AppHeader.tsx`
+- **MissionDeskVisual** — lighter mini product preview frame with semantic status colors
 
 ---
 
@@ -32,31 +45,6 @@ MissionDesk AI v1.2 — **portfolio visual alignment complete, ready for local l
 AI service-desk cockpit for triaging IT tickets, drafting fixes, generating SOPs, and tracking recurring support issues.
 
 **Tags:** React · TypeScript · Tailwind · AI Triage · IT Support · SOP Automation · Audit Trail
-
-**Short description:** MissionDesk AI turns messy IT tickets into structured triage, resolution steps, escalation decisions, SOP drafts, and support analytics. Built from real Tier 1 workflows: Microsoft 365, Windows troubleshooting, VPN, account access, printer issues, and user support. Every AI recommendation includes a human approval trail.
-
----
-
-## What changed (portfolio alignment pass)
-
-- Portfolio palette: obsidian/navy/steel, ember signal `#ff7a3d`, haze grays, coordinate grid background
-- Fonts: Space Grotesk (display), IBM Plex Sans, IBM Plex Mono — matching Edward.website
-- `PortfolioNav` — ES monogram, Edward Stone · Developer · AI Builder
-- `SectionHead` — dossier-style numbered sections (01–05)
-- `MissionDeskVisual` — CSS-built hero dashboard preview (no external images)
-- All panels restyled to portfolio operator aesthetic
-- Portfolio card copy added to README + this handoff
-
----
-
-## What changed (prior polish pass)
-
-- Added `DashboardHero` — product tagline, trust note, workflow strip, proof cards
-- Added screenshot DOM anchors (`#screenshot-*`) for portfolio capture
-- Improved visual hierarchy — AI triage panel accent, ticket detail container, denser metrics
-- Scrollable ticket queue with styled scrollbar
-- Updated README with portfolio positioning and screenshot checklist
-- Updated LEARNING_LOOP with reusable demo-first pattern
 
 ---
 
@@ -86,7 +74,7 @@ npm run lint
 3. **GitHub repo** — create remote, push (with approval)
 4. **Deployment** — Cloudflare Pages or Netlify static deploy (with approval)
 5. **Portfolio integration** — case study page linking to live demo URL
-6. **Optional v1.2** — ticket search/filter, SOP markdown export
+6. **Optional v1.4** — ticket search/filter, SOP markdown export
 
 ---
 
@@ -94,8 +82,8 @@ npm run lint
 
 | Anchor | Content |
 |--------|---------|
-| `#screenshot-hero` | ES nav, 01 Overview, trust note, proof strip, CSS visual frame |
-| `#screenshot-metrics` | Support Metrics KPI row |
+| `#screenshot-hero` | MD product header, hero copy, trust note, preview frame |
+| `#screenshot-metrics` | Support Metrics KPI row with semantic colors |
 | `#screenshot-full-dashboard` | Full main dashboard area |
 | `#screenshot-command-center` | Queue + detail + AI triage |
 | `#screenshot-ai-triage` | AI triage panel only |

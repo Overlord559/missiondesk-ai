@@ -1,10 +1,10 @@
 # MissionDesk AI
 
-**AI Service Desk Cockpit** — by [Edward Stone](https://overlord559.github.io/Edward.website/)
+**AI Service Desk Cockpit** — enterprise-style IT support operations demo.
 
-MissionDesk AI turns IT support tickets into triage, fixes, SOP drafts, escalation decisions, metrics, and audit trails — built from real Tier 1 workflows across Microsoft 365, Windows, Active Directory, VPN, printers, and knowledge-base operations.
+MissionDesk AI turns IT support tickets into structured triage, resolution steps, SOP drafts, escalation decisions, support metrics, and audit trails — modeled on real Tier 1 workflows across Microsoft 365, Windows, Active Directory, VPN, printers, and knowledge-base operations.
 
-Visual identity aligned with the [Edward Stone portfolio](https://overlord559.github.io/Edward.website/) — dark operator dossier aesthetic, ES monogram nav, dossier section numbering, ember signal accents.
+**UI direction:** Light enterprise console — product-first header, clean surfaces, semantic success/warning/danger colors. Personal portfolio branding is removed from the in-app header.
 
 ---
 
@@ -17,19 +17,6 @@ AI service-desk cockpit for triaging IT tickets, drafting fixes, generating SOPs
 **Tags:** React · TypeScript · Tailwind · AI Triage · IT Support · SOP Automation · Audit Trail
 
 **Short description:** MissionDesk AI turns messy IT tickets into structured triage, resolution steps, escalation decisions, SOP drafts, and support analytics. Built from real Tier 1 workflows: Microsoft 365, Windows troubleshooting, VPN, account access, printer issues, and user support. Every AI recommendation includes a human approval trail.
-
----
-
-## Portfolio positioning
-
-| Audience | What this demo proves |
-|----------|----------------------|
-| IT Support Specialist / Technical Support Engineer | Realistic ticket scenarios, escalation logic, SOP thinking |
-| AI Automation Intern | Structured AI outputs, confidence scoring, human-in-the-loop audit |
-| Support Operations Analyst | Metrics dashboard, audit trails, repeatable workflows |
-| Junior Full-Stack Developer | React + TypeScript architecture, component-driven enterprise UI |
-
-**Positioning statement:** MissionDesk AI demonstrates that AI in IT support is not a chatbot — it is an operations cockpit with triage, resolution drafting, SOP generation, escalation routing, analytics, and full auditability.
 
 ---
 
@@ -116,7 +103,7 @@ Capture at **1280×800** (desktop) and **390×844** (mobile). Save to `docs/scre
 | # | Target | DOM anchor / scroll to | Suggested filename |
 |---|--------|------------------------|-------------------|
 | 1 | Full dashboard (hero + metrics + command center) | `#screenshot-full-dashboard` — scroll to top first | `01-full-dashboard.png` |
-| 2 | Hero + trust banner + proof cards | `#screenshot-hero` | `02-hero-trust-proof.png` |
+| 2 | Hero + trust banner + capabilities | `#screenshot-hero` | `02-hero-trust-proof.png` |
 | 3 | Support metrics row | `#screenshot-metrics` | `03-metrics.png` |
 | 4 | Selected ticket + AI triage panel | `#screenshot-command-center` — select VPN or MFA ticket | `04-triage.png` |
 | 5 | SOP Builder + Audit Trail | `#screenshot-sop-audit` | `05-sop-audit.png` |

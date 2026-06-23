@@ -25,19 +25,17 @@ export function PanelCard({
   return (
     <section
       id={id}
-      className={`rounded border border-[var(--line)] bg-[var(--navy)]/70 backdrop-blur-sm ${className}`}
+      className={`rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-sm)] ${className}`}
     >
       {!headerless && (
-        <header className="border-b border-[var(--line)] px-4 py-4 sm:px-5">
+        <header className="border-b border-[var(--border)] px-4 py-3.5 sm:px-5">
           {sectionIndex ? (
             <SectionHead index={sectionIndex} title={title} tag={sectionTag} className="mb-0" />
           ) : (
-            <h2 className="font-display text-sm font-semibold tracking-wide text-[var(--paper)]">
-              {title}
-            </h2>
+            <h2 className="font-display text-sm font-semibold text-[var(--text)]">{title}</h2>
           )}
           {subtitle && (
-            <p className={`text-xs text-[var(--haze-dim)] ${sectionIndex ? 'mt-2' : 'mt-1'}`}>
+            <p className={`text-xs text-[var(--text-muted)] ${sectionIndex ? 'mt-1.5' : 'mt-1'}`}>
               {subtitle}
             </p>
           )}
