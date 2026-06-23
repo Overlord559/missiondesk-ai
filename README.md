@@ -142,49 +142,36 @@ node scripts/capture-screenshots.mjs
 
 ---
 
-## GitHub + deploy readiness
+## GitHub Pages deployment (primary)
 
-**Pre-flight (done):**
+**Live URL:** https://overlord559.github.io/missiondesk-ai/
 
-- [x] `npm run build` passes
-- [x] `npm run lint` passes
-- [x] Resolve Ticket smoke test (shared mailbox sample)
-- [x] Generic fallback smoke test (5-step plan)
-- [x] Screenshots in `docs/screenshots/`
-- [ ] GitHub repo created and first push (operator approval)
-- [ ] Cloudflare Pages or Netlify deploy (operator approval)
+| Setting | Value |
+|---------|--------|
+| Vite base path | `/missiondesk-ai/` |
+| Build command | `npm run build` |
+| Build output | `dist/` |
+| Deploy method | GitHub Actions (`.github/workflows/deploy.yml`) |
 
-**Recommended GitHub setup** (do not run push until approved):
+**Important:** In the GitHub repo, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** — not *Deploy from branch / main / root*. Serving the repo root caused a white/blank page because Vite source files were published instead of the production bundle.
 
-```powershell
-cd C:\dev\missiondesk-ai
-gh repo create missiondesk-ai --public --source=. --remote=origin --description "IT Ticket Resolution Copilot — local mock-data demo"
-git push -u origin main
+After push to `main`:
+
+1. Check [Actions](https://github.com/Overlord559/missiondesk-ai/actions) — *Deploy MissionDesk AI to GitHub Pages* should succeed
+2. Open the live URL and smoke-test **Load Sample Ticket** → **Analyze Ticket**
+
+**Local preview with production base path:**
+
+```bash
+npm run build
+npm run preview
 ```
 
-If the repo already exists remotely, use `git remote add origin https://github.com/<user>/missiondesk-ai.git` instead.
+---
 
-**Cloudflare Pages (recommended):**
+## Alternative deploy targets
 
-| Setting | Value |
-|---------|--------|
-| Framework preset | Vite |
-| Build command | `npm run build` |
-| Build output directory | `dist` |
-| Node version | 20+ |
-| Environment | none required |
-
-Connect the GitHub repo → deploy on push to `main`. Custom domain optional after smoke test on `*.pages.dev`.
-
-**Netlify (alternative):**
-
-| Setting | Value |
-|---------|--------|
-| Build command | `npm run build` |
-| Publish directory | `dist` |
-| Node version | 20 |
-
-Or drag-and-drop `dist/` after `npm run build` for a one-off preview.
+Cloudflare Pages and Netlify remain optional if a custom domain is needed later. For GitHub Pages subdirectory hosting, the Vite `base` must stay `/missiondesk-ai/`.
 
 **Post-deploy smoke:**
 
@@ -192,6 +179,22 @@ Or drag-and-drop `dist/` after `npm run build` for a one-off preview.
 2. **Load Sample Ticket** → shared mailbox scenario
 3. **Analyze Ticket** → 6 steps + KB title *Shared mailbox not updating in Outlook desktop*
 4. Toggle **Ops Dashboard** → metrics + queue render
+
+---
+
+## GitHub + deploy readiness (checklist)
+
+**Pre-flight:**
+
+- [x] `npm run build` passes
+- [x] `npm run lint` passes
+- [x] Resolve Ticket smoke test (shared mailbox sample)
+- [x] Generic fallback smoke test (5-step plan)
+- [x] Screenshots in `docs/screenshots/`
+- [x] GitHub repo: https://github.com/Overlord559/missiondesk-ai
+- [x] GitHub Actions Pages workflow added
+- [ ] GitHub Pages Source set to **GitHub Actions** (operator browser step)
+- [ ] Live URL verified after Actions deploy
 
 ---
 

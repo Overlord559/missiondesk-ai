@@ -1,8 +1,8 @@
 # Handoff — MissionDesk AI
 
 **Last updated:** 2026-06-23  
-**Branch:** master  
-**Version:** v2.1 final polish  
+**Branch:** main  
+**Version:** v2.1 + GitHub Pages deploy fix  
 **Build status:** passing (`npm run build`, `npm run lint`)
 
 ---
@@ -21,11 +21,33 @@ MissionDesk AI **v2.1** — **IT Ticket Resolution Copilot** ready for screensho
 | Ops Dashboard (secondary) | Preserved — queue, triage, metrics, SOP, escalation, audit |
 | Enterprise UI | Complete — light console, semantic colors, product-first header |
 | External integrations | None — mock/rule-based only |
-| GitHub / deploy | Not published — ready after validation |
+| GitHub / deploy | GitHub Actions workflow added — live URL pending Pages source switch |
 
 ---
 
-## v2.1 polish (this pass)
+## GitHub Pages white-page fix (2026-06-23)
+
+**Symptom:** https://overlord559.github.io/missiondesk-ai/ showed a white/blank page.
+
+**Cause:** GitHub Pages was configured to deploy from **main / root**, which served Vite source files instead of the built `dist/` production bundle. Asset paths also failed without the correct Vite `base`.
+
+**Fix applied:**
+
+| Change | Path |
+|--------|------|
+| Vite base path | `vite.config.ts` → `base: '/missiondesk-ai/'` |
+| CI deploy workflow | `.github/workflows/deploy.yml` — build with `npm ci` + `npm run build`, upload `dist/` artifact |
+
+**Operator browser step (required once):**
+
+1. Open https://github.com/Overlord559/missiondesk-ai/settings/pages
+2. **Build and deployment → Source** → select **GitHub Actions** (not *Deploy from branch*)
+3. After push to `main`, verify https://github.com/Overlord559/missiondesk-ai/actions
+4. Smoke-test https://overlord559.github.io/missiondesk-ai/
+
+**If still blank:** check browser console for asset 404s, Actions deploy logs, and confirm Pages Source is GitHub Actions.
+
+---
 
 | Item | Change |
 |------|--------|
