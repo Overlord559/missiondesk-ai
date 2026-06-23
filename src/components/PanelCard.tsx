@@ -1,15 +1,17 @@
 import type { ReactNode } from 'react';
 
 interface PanelCardProps {
+  id?: string;
   title: string;
   subtitle?: string;
   children: ReactNode;
   className?: string;
 }
 
-export function PanelCard({ title, subtitle, children, className = '' }: PanelCardProps) {
+export function PanelCard({ id, title, subtitle, children, className = '' }: PanelCardProps) {
   return (
     <section
+      id={id}
       className={`rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur-sm ${className}`}
     >
       <header className="border-b border-slate-800 px-4 py-3 sm:px-5">

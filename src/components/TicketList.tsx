@@ -9,7 +9,7 @@ interface TicketListProps {
 
 export function TicketList({ tickets, selectedId, onSelect }: TicketListProps) {
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex max-h-[420px] flex-col gap-2 overflow-y-auto pr-1 lg:max-h-[520px]">
       {tickets.map((ticket) => {
         const isSelected = ticket.id === selectedId;
         return (

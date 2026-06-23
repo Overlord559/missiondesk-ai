@@ -1,0 +1,12 @@
+# Screenshot placeholders
+
+Capture screenshots per README.md checklist. Suggested filenames:
+
+- `01-full-dashboard.png`
+- `02-hero-trust-proof.png`
+- `03-metrics.png`
+- `04-triage.png`
+- `05-sop-audit.png`
+- `06-mobile-full.png`
+
+Use DOM anchors documented in `docs/HANDOFF.md`.

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AITriage } from './components/AITriage';
 import { AuditTrail } from './components/AuditTrail';
+import { DashboardHero } from './components/DashboardHero';
 import { EscalationEngine } from './components/EscalationEngine';
 import { PanelCard } from './components/PanelCard';
 import { ResolutionDraft } from './components/ResolutionDraft';
@@ -16,48 +17,23 @@ function App() {
 
   return (
     <div className="min-h-screen bg-[#0a0f1a]">
-      <header className="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-1 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div>
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600/20 ring-1 ring-blue-500/30">
-                <svg className="h-5 w-5 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-                </svg>
-              </div>
-              <div>
-                <h1 className="text-lg font-semibold tracking-tight text-slate-100">
-                  MissionDesk AI
-                </h1>
-                <p className="text-xs text-slate-500">
-                  IT service desk operations cockpit
-                </p>
-              </div>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="hidden items-center gap-2 sm:flex">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="text-xs text-slate-400">AI triage online</span>
-            </div>
-            <span className="rounded border border-slate-700 bg-slate-800/50 px-2 py-1 font-mono text-xs text-slate-400">
-              Demo mode
-            </span>
-          </div>
-        </div>
-      </header>
+      <DashboardHero />
 
-      <main className="mx-auto max-w-[1600px] space-y-6 px-4 py-6 sm:px-6 lg:px-8">
+      <main
+        id="screenshot-full-dashboard"
+        className="mx-auto max-w-[1600px] space-y-5 px-4 pb-8 pt-5 sm:space-y-6 sm:px-6 sm:pt-6 lg:px-8"
+      >
         <SupportMetrics metrics={supportMetrics} />
 
         <PanelCard
+          id="screenshot-command-center"
           title="Ticket Command Center"
-          subtitle="Select a ticket to update triage, resolution, SOP, escalation, and audit panels"
+          subtitle="Select a ticket — triage, resolution, SOP, escalation, and audit panels update together"
         >
-          <div className="grid gap-4 lg:grid-cols-12">
+          <div className="grid gap-5 lg:grid-cols-12 lg:gap-4">
             <div className="lg:col-span-3">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Queue
+                Queue · {tickets.length} open
               </p>
               <TicketList
                 tickets={tickets}
@@ -69,31 +45,45 @@ function App() {
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 Ticket detail
               </p>
-              <TicketDetail ticket={selectedTicket} />
+              <div className="rounded-lg border border-slate-800/80 bg-slate-950/30 p-4">
+                <TicketDetail ticket={selectedTicket} />
+              </div>
             </div>
-            <div className="lg:col-span-4">
+            <div id="screenshot-ai-triage" className="lg:col-span-4">
               <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
                 AI Triage
               </p>
-              <AITriage ticket={selectedTicket} />
+              <div className="rounded-lg border border-blue-500/15 bg-blue-500/[0.03] p-4 ring-1 ring-blue-500/10">
+                <AITriage ticket={selectedTicket} />
+              </div>
             </div>
           </div>
         </PanelCard>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <PanelCard title="Resolution Draft" subtitle="User instructions and technician notes">
+        <div className="grid gap-5 sm:gap-6 lg:grid-cols-2">
+          <PanelCard
+            title="Resolution Draft"
+            subtitle="End-user instructions paired with technician runbook notes"
+          >
             <ResolutionDraft ticket={selectedTicket} />
           </PanelCard>
-          <PanelCard title="SOP Builder" subtitle="Standard operating procedure generated from ticket pattern">
+          <PanelCard
+            id="screenshot-sop-builder"
+            title="SOP Builder"
+            subtitle="Standard operating procedure generated from ticket pattern"
+          >
             <SOPBuilder ticket={selectedTicket} />
           </PanelCard>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <PanelCard title="Escalation Engine" subtitle="Recommended routing path">
+        <div
+          id="screenshot-sop-audit"
+          className="grid gap-5 sm:gap-6 lg:grid-cols-2"
+        >
+          <PanelCard title="Escalation Engine" subtitle="Recommended routing path with policy-aware options">
             <EscalationEngine ticket={selectedTicket} />
           </PanelCard>
-          <PanelCard title="Audit Trail" subtitle="Full ticket lifecycle timeline">
+          <PanelCard title="Audit Trail" subtitle="Human-in-the-loop lifecycle — every AI step logged">
             <AuditTrail ticket={selectedTicket} />
           </PanelCard>
         </div>
@@ -101,7 +91,7 @@ function App() {
 
       <footer className="border-t border-slate-800 py-4">
         <p className="text-center text-xs text-slate-600">
-          MissionDesk AI — portfolio demo · local mock data only · Edward Stone
+          MissionDesk AI · portfolio demo by Edward Stone · local mock data only
         </p>
       </footer>
     </div>
