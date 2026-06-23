@@ -4,6 +4,8 @@
 
 MissionDesk AI helps IT support specialists turn raw tickets from ServiceNow, Jira, Zendesk, email, or any system into structured triage, step-by-step troubleshooting, action logs, closure notes, and knowledge-base drafts — all running locally with rule-based logic.
 
+**Status:** v2.1 final polish — product meta fixed, resolution grammar improved, generic fallback expanded, shared mailbox sample added. Ready for screenshots and deploy after validation.
+
 **UI direction:** Light enterprise console — product-first header, semantic success/warning/danger colors, no personal portfolio branding in the app shell.
 
 ---
@@ -35,7 +37,7 @@ IT ticket resolution copilot for parsing support tickets, guiding troubleshootin
 
 ### Resolution Copilot (primary)
 
-- Raw ticket intake with **Load Sample Ticket** (7 IT scenarios)
+- Raw ticket intake with **Load Sample Ticket** (8 IT scenarios)
 - Rule-based ticket parser (no external AI)
 - Guided troubleshooting path with operator feedback
 - Auto-updating action log
@@ -97,7 +99,7 @@ npm run lint
 ## Mock / rule-based demo
 
 - All parsing, troubleshooting plans, resolution notes, and KB drafts are **local rule-based logic**
-- Sample tickets include pre-built steps and KB templates for 7 common IT scenarios
+- Sample tickets include pre-built steps and KB templates for 8 common IT scenarios
 - No real user or company data
 - No ServiceNow, Jira, or Zendesk API integration
 - No OpenAI, Claude, or other external services
@@ -124,6 +126,18 @@ npm run lint
 | 4 | KB draft | `#screenshot-kb-draft` |
 | 5 | Ops dashboard | `#screenshot-full-dashboard` |
 | 6 | Metrics | `#screenshot-metrics` |
+
+---
+
+## v2.1 polish (2026-06-23)
+
+| Change | Detail |
+|--------|--------|
+| Product meta | `index.html` title/description/theme-color updated for IT Ticket Resolution Copilot |
+| Resolution grammar | `resolutionGenerator.ts` — gerund phrasing, punctuation cleanup, natural closure notes |
+| Generic fallback | Unmatched tickets get 5-step category-aware troubleshooting plans |
+| Shared mailbox sample | Default sample — Jordan Miles / Accounting shared mailbox sync scenario |
+| Validation | `npm run build` and `npm run lint` passing — ready for screenshots/deploy |
 
 ---
 

@@ -43,7 +43,7 @@ function extractDetails(text: string): string {
 
 function inferCategory(topic: string, details: string): string {
   const combined = `${topic} ${details}`.toLowerCase();
-  if (/outlook|email|teams|m365|office/i.test(combined)) return 'Email & Collaboration';
+  if (/outlook|email|teams|m365|office|shared mailbox|mailbox/i.test(combined)) return 'Email & Collaboration';
   if (/vpn|globalprotect|network/i.test(combined)) return 'Network Access';
   if (/lock|password|ad\b|account/i.test(combined)) return 'Identity & Access';
   if (/mfa|authenticator|entra/i.test(combined)) return 'Security & Identity';
@@ -55,6 +55,7 @@ function inferCategory(topic: string, details: string): string {
 
 function inferSystem(topic: string, details: string, category: string): string {
   const combined = `${topic} ${details}`.toLowerCase();
+  if (/shared mailbox/i.test(combined)) return 'Microsoft 365 / Outlook shared mailbox';
   if (/outlook/i.test(combined)) return 'Microsoft 365 / Outlook on Windows 11';
   if (/vpn|globalprotect/i.test(combined)) return 'GlobalProtect VPN';
   if (/lock|ad\b/i.test(combined)) return 'Active Directory';
@@ -161,43 +162,127 @@ function parseFromLabels(rawText: string): ParsedTicket {
   return parsed;
 }
 
+type CategoryStepHints = { quickFixes: string; validateConfig: string };
+
+function categoryStepHints(category: string): CategoryStepHints {
+  switch (category) {
+    case 'Email & Collaboration':
+      return {
+        quickFixes:
+          'Compare Outlook desktop vs Outlook Web, check shared mailbox permissions, and review cached mode / sync status.',
+        validateConfig:
+          'Validate mailbox automapping, remove and re-add the shared mailbox, and recreate the Outlook profile if desktop sync remains stale.',
+      };
+    case 'Network Access':
+      return {
+        quickFixes:
+          'Verify internet connectivity, VPN client status, credentials, MFA prompts, and certificate/session state.',
+        validateConfig:
+          'Clear VPN cache, reset portal-side session, confirm VPN group membership, and retest from a known-good network.',
+      };
+    case 'Identity & Access':
+      return {
+        quickFixes:
+          'Verify lockout source, password sync status, cached credentials on affected devices, and mobile mail clients.',
+        validateConfig:
+          'Unlock the account, clear stale credentials, force password sync if hybrid, and confirm successful login with MFA.',
+      };
+    case 'Hardware & Peripherals':
+      return {
+        quickFixes:
+          'Verify printer online status, print queue, spooler service, IP/connectivity, and driver availability.',
+        validateConfig:
+          'Clear stuck jobs, restart spooler, check for IP/DHCP conflicts, and validate driver/firmware after recent updates.',
+      };
+    case 'Security & Identity':
+      return {
+        quickFixes:
+          'Verify user identity, review sign-in logs, confirm registered MFA methods, and check for stale device registrations.',
+        validateConfig:
+          'Reset MFA methods after approval, remove stale authenticator devices, and guide user through re-registration with backup codes.',
+      };
+    case 'File Access & Permissions':
+      return {
+        quickFixes:
+          'Verify exact share path, AD group membership, access scope, and any recent permission or role changes.',
+        validateConfig:
+          'Obtain manager approval if required, add user to the correct security group, allow AD replication, and retest access.',
+      };
+    case 'Endpoint Performance':
+      return {
+        quickFixes:
+          'Review startup apps, available disk space, pending updates, and Task Manager resource usage during the reported symptom.',
+        validateConfig:
+          'Clear temp files and app caches, disable non-essential startup items, apply pending updates, and schedule hardware review if slowness persists.',
+      };
+    default:
+      return {
+        quickFixes: `Apply known quick fixes for ${category} based on the affected system and reported symptoms.`,
+        validateConfig:
+          'Validate permissions, session state, cache, and configuration settings relevant to the reported category.',
+      };
+  }
+}
+
 function genericSteps(category: string): TroubleshootingStep[] {
+  const hints = categoryStepHints(category);
+
   return [
     {
       id: 'gen-1',
       stepNumber: 1,
-      action: 'Gather missing ticket details from the requester.',
-      whyItMatters: 'Incomplete intake leads to wrong remediation path.',
-      expectedResult: 'Symptoms, error messages, and user attempts documented.',
+      action: 'Confirm requester impact and reproduce the issue with the user on a live session or screen share.',
+      whyItMatters: 'Validates urgency, scope, and whether the issue is user-specific or widespread.',
+      expectedResult: 'Impact confirmed; issue reproduced or key error captured.',
     },
     {
       id: 'gen-2',
       stepNumber: 2,
-      action: `Apply standard ${category} triage checklist from the knowledge base.`,
-      whyItMatters: 'Category-specific steps reduce time-to-resolution.',
-      expectedResult: 'Initial diagnostic outcome recorded in action log.',
+      action:
+        'Collect environment details: device model, OS version, application/client, network/VPN state, and exact error messages.',
+      whyItMatters: 'Environment context prevents wrong remediation and speeds root-cause identification.',
+      expectedResult: 'Device, OS, app, network, and error details documented in the ticket.',
     },
     {
       id: 'gen-3',
       stepNumber: 3,
-      action: 'Validate fix with the requester and document work notes.',
-      whyItMatters: 'Confirms resolution before closure and supports audit trail.',
-      expectedResult: 'User confirms issue resolved or escalation criteria met.',
+      action: hints.quickFixes,
+      whyItMatters: 'Category-specific quick fixes resolve many tickets before escalation.',
+      expectedResult: 'Quick-fix outcome recorded; symptom improves or next path identified.',
+    },
+    {
+      id: 'gen-4',
+      stepNumber: 4,
+      action: hints.validateConfig,
+      whyItMatters: 'Configuration and permission issues often persist after surface-level fixes.',
+      expectedResult: 'Permissions, session, cache, or profile state validated and corrected.',
+    },
+    {
+      id: 'gen-5',
+      stepNumber: 5,
+      action:
+        'Confirm resolution with the requester or prepare an escalation summary with action log, failed steps, and business impact.',
+      whyItMatters: 'Ensures closure quality and gives Tier 2 a complete handoff when needed.',
+      expectedResult: 'User confirms resolution or escalation package ready for specialist queue.',
     },
   ];
 }
 
 function genericKB(parsed: ParsedTicket): KBArticle {
+  const hints = categoryStepHints(parsed.likelyCategory);
+
   return {
     title: parsed.topic,
     appliesTo: parsed.affectedSystem,
     symptoms: [parsed.symptoms],
     resolutionSteps: [
-      'Gather complete symptom and environment details.',
-      'Apply category-specific troubleshooting steps.',
-      'Validate resolution with requester.',
+      'Confirm requester impact and reproduce the issue.',
+      'Collect device, OS, application, network, and error details.',
+      hints.quickFixes.replace(/\.$/, ''),
+      hints.validateConfig.replace(/\.$/, ''),
+      'Confirm resolution with requester or prepare escalation summary.',
     ],
-    escalationTrigger: 'Escalate if standard remediation fails or business impact increases.',
+    escalationTrigger: 'Escalate if standard remediation fails, multiple users are affected, or business impact increases.',
     prevention: 'Document root cause and update team runbook after closure.',
   };
 }

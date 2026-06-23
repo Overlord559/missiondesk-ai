@@ -10,6 +10,86 @@ function steps(items: Omit<TroubleshootingStep, 'id' | 'stepNumber'>[]): Trouble
 
 export const copilotSamples: CopilotSample[] = [
   {
+    id: 'sample-shared-mailbox',
+    ticketId: 'TKT-1049',
+    label: 'Shared mailbox not updating',
+    rawTicketText: `Customer: Jordan Miles
+Department: Accounting
+Topic: Shared mailbox not updating
+Priority: P2
+Business Impact: Accounting team cannot see new vendor invoices before end-of-day processing.
+Work Hindered: Yes
+Details: User reports the shared mailbox stopped updating in Outlook desktop. Outlook Web shows newer emails. Restarted Outlook and laptop with no improvement.`,
+    parsed: {
+      requester: 'Jordan Miles',
+      department: 'Accounting',
+      topic: 'Shared mailbox not updating',
+      affectedSystem: 'Microsoft 365 / Outlook shared mailbox',
+      priority: 'P2',
+      businessImpact: 'Accounting team cannot see new vendor invoices before end-of-day processing.',
+      workHindered: true,
+      symptoms: 'Shared mailbox stopped updating in Outlook desktop; Outlook Web shows newer emails.',
+      userAlreadyTried: 'Restarted Outlook and laptop with no improvement.',
+      likelyCategory: 'Email & Collaboration',
+      missingInformation: 'Mailbox name, cached mode setting, automapping status, other affected users.',
+      urgencyRationale: 'P2 — accounting end-of-day invoice processing blocked for shared mailbox users.',
+    },
+    troubleshootingSteps: steps([
+      {
+        action: 'Confirm whether Outlook Web shows current shared mailbox messages.',
+        whyItMatters: 'Isolates desktop sync/cache issues from tenant-wide mailbox or permission problems.',
+        expectedResult: 'OWA current; desktop stale — points to client sync or profile issue.',
+      },
+      {
+        action: 'Check Outlook cached mode and mailbox sync status for the shared mailbox.',
+        whyItMatters: 'Cached Exchange mode can leave shared mailboxes hours behind when sync stalls.',
+        expectedResult: 'Cached mode setting documented; sync errors or stalled send/receive identified.',
+      },
+      {
+        action: 'Verify shared mailbox permissions and automapping in Exchange admin center.',
+        whyItMatters: 'Permission drift or broken automapping prevents desktop folder updates.',
+        expectedResult: 'Full Access granted; automapping enabled or manual add path confirmed.',
+      },
+      {
+        action: 'Remove and re-add shared mailbox in Outlook (File > Account Settings > Account Settings).',
+        whyItMatters: 'Stale mailbox connection often clears after remove/re-add without full profile rebuild.',
+        expectedResult: 'Shared mailbox reappears and begins syncing new messages.',
+      },
+      {
+        action: 'Rebuild Outlook profile if desktop sync remains stale after re-add.',
+        whyItMatters: 'Corrupt OST/profile is a common root cause when OWA is current but desktop is not.',
+        expectedResult: 'New profile syncs shared mailbox; desktop matches OWA message timestamps.',
+      },
+      {
+        action: 'Escalate if multiple users report the same shared mailbox sync issue.',
+        whyItMatters: 'Multi-user impact may indicate Exchange Online service issue or mailbox corruption.',
+        expectedResult: 'Tier 2/Exchange engaged with affected user count and sync evidence attached.',
+      },
+    ]),
+    kbTemplate: {
+      title: 'Shared mailbox not updating in Outlook desktop',
+      appliesTo: 'Microsoft 365, Outlook desktop, shared mailboxes, Exchange Online',
+      symptoms: [
+        'Shared mailbox stops showing new messages in Outlook desktop',
+        'Outlook Web shows newer emails for the same shared mailbox',
+        'Restarting Outlook or the laptop does not restore sync',
+      ],
+      resolutionSteps: [
+        'Confirm Outlook Web shows current shared mailbox messages.',
+        'Check Outlook cached mode and mailbox sync status.',
+        'Verify shared mailbox permissions and automapping.',
+        'Remove and re-add shared mailbox in Outlook.',
+        'Rebuild Outlook profile if desktop sync remains stale.',
+      ],
+      escalationTrigger:
+        'Multiple users affected, OWA also stale, or profile rebuild fails to restore shared mailbox sync.',
+      prevention:
+        'Document shared mailbox add procedure; monitor Exchange Online service health during widespread sync reports.',
+    },
+    likelyResolution:
+      'Confirmed Outlook Web showed current messages while desktop was stale. Verified Full Access and automapping, removed and re-added the shared mailbox, then rebuilt the Outlook profile after sync remained stuck. User confirmed desktop matched OWA and new vendor invoices appeared before end-of-day processing.',
+  },
+  {
     id: 'sample-outlook',
     ticketId: 'TKT-1042',
     label: "Outlook won't open",
@@ -576,4 +656,5 @@ export function getSampleByTicketId(ticketId: string): CopilotSample | undefined
   return copilotSamples.find((s) => s.ticketId === ticketId);
 }
 
-export const defaultSample = copilotSamples[0];
+export const defaultSample =
+  copilotSamples.find((s) => s.id === 'sample-shared-mailbox') ?? copilotSamples[0];

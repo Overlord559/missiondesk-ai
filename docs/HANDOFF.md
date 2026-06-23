@@ -2,23 +2,38 @@
 
 **Last updated:** 2026-06-23  
 **Branch:** master  
+**Version:** v2.1 final polish  
 **Build status:** passing (`npm run build`, `npm run lint`)
 
 ---
 
 ## Current app status
 
-MissionDesk AI **v2** — **IT Ticket Resolution Copilot workflow complete**.
+MissionDesk AI **v2.1** — **IT Ticket Resolution Copilot** ready for screenshots and deploy after operator validation.
 
 | Area | Status |
 |------|--------|
 | Resolution Copilot (primary) | Complete — paste, parse, troubleshoot, action log, resolution notes, KB draft |
-| Rule-based ticket parser | Complete — label extraction + 7 sample matchers |
-| Sample tickets | Complete — 7 scenarios with raw text, steps, KB templates |
+| Rule-based ticket parser | Complete — label extraction + 8 sample matchers + improved generic fallback |
+| Sample tickets | Complete — 8 scenarios (shared mailbox default) with raw text, steps, KB templates |
+| Resolution grammar | Complete — gerund phrasing, punctuation cleanup, ServiceNow-ready notes |
+| Product meta | Complete — `index.html` title/description/theme-color product-first |
 | Ops Dashboard (secondary) | Preserved — queue, triage, metrics, SOP, escalation, audit |
 | Enterprise UI | Complete — light console, semantic colors, product-first header |
 | External integrations | None — mock/rule-based only |
-| GitHub / deploy | Not published |
+| GitHub / deploy | Not published — ready after validation |
+
+---
+
+## v2.1 polish (this pass)
+
+| Item | Change |
+|------|--------|
+| Product meta | Title: *MissionDesk AI — IT Ticket Resolution Copilot*; description and `#f4f7fb` theme-color |
+| Resolution grammar | `normalizeSentence`, `actionToGerund`, `cleanPunctuation`, `formatTopic` in `resolutionGenerator.ts` |
+| Generic fallback | 5-step category-aware plans for unmatched tickets (Email, VPN, AD, Printer, MFA, Drive, Performance) |
+| Shared mailbox sample | Default **Load Sample Ticket** — Jordan Miles / Accounting / shared mailbox sync |
+| Docs | README + HANDOFF updated |
 
 ---
 
@@ -45,10 +60,11 @@ View toggle in header: **Resolve Ticket** | **Ops Dashboard**
 
 ---
 
-## Sample tickets (7)
+## Sample tickets (8)
 
 | Sample | Category |
 |--------|----------|
+| Shared mailbox not updating *(default)* | Email & Collaboration |
 | Outlook won't open | Email & Collaboration |
 | VPN connection failed | Network Access |
 | Account locked | Identity & Access |
@@ -61,10 +77,11 @@ Data: `src/data/copilotSamples.ts` + existing `src/data/tickets.ts` for dashboar
 
 ---
 
-## Key new files
+## Key files
 
 | Path | Purpose |
 |------|---------|
+| `index.html` | Product-first browser meta |
 | `src/components/CopilotWorkspace.tsx` | Primary workflow orchestration |
 | `src/components/TicketIntake.tsx` | Paste + analyze + sample loader |
 | `src/components/ParsedTicketPanel.tsx` | Structured parser output |
@@ -73,9 +90,9 @@ Data: `src/data/copilotSamples.ts` + existing `src/data/tickets.ts` for dashboar
 | `src/components/ResolutionBuilder.tsx` | Generated closure notes |
 | `src/components/KBDraft.tsx` | KB article draft |
 | `src/components/CopyButton.tsx` | Clipboard copy helper |
-| `src/utils/ticketParser.ts` | Rule-based parser |
-| `src/utils/resolutionGenerator.ts` | Notes + KB generator |
-| `src/data/copilotSamples.ts` | 7 sample raw tickets + steps + KB |
+| `src/utils/ticketParser.ts` | Rule-based parser + generic fallback |
+| `src/utils/resolutionGenerator.ts` | Notes + KB generator (grammar helpers) |
+| `src/data/copilotSamples.ts` | 8 sample raw tickets + steps + KB |
 
 ---
 
@@ -86,6 +103,8 @@ cd C:\dev\missiondesk-ai
 npm install
 npm run dev
 ```
+
+Open http://localhost:5173 — default **Load Sample Ticket** loads the shared mailbox scenario.
 
 ---
 
@@ -100,11 +119,11 @@ npm run lint
 
 ## Next steps (ordered)
 
-1. **Operator UI review** — full copilot flow on desktop + mobile
-2. **Screenshot capture** — copilot workflow + ops dashboard
-3. **Optional v2.1** — persist session to localStorage
-4. **Optional v3** — LLM backend behind feature flag (with approval)
-5. **GitHub + deploy** — with explicit approval
+1. **Screenshot capture** — copilot workflow (shared mailbox default) + ops dashboard
+2. **Operator UI review** — desktop + mobile
+3. **GitHub + deploy** — with explicit approval
+4. **Optional v2.2** — persist session to localStorage
+5. **Optional v3** — LLM backend behind feature flag (with approval)
 6. **Portfolio integration** — case study linking to live demo
 
 ---
