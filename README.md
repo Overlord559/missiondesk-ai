@@ -118,11 +118,12 @@ npm run lint
 
 ## Screenshots
 
-Captured locally at `docs/screenshots/` (2026-06-23). Re-capture after UI changes:
+Captured locally at `docs/screenshots/` (2026-06-23, refreshed after enterprise UX polish on `main`).
 
 ```bash
 npm run dev
 # separate terminal — requires one-time: npm install --no-save playwright && npx playwright install chromium
+# default URL: http://localhost:5173/missiondesk-ai/ — set MISSIONDESK_URL if Vite uses another port
 node scripts/capture-screenshots.mjs
 ```
 
