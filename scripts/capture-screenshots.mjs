@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
 const outDir = join(root, 'docs', 'screenshots');
-const baseUrl = process.env.MISSIONDESK_URL ?? 'http://localhost:5173';
+const baseUrl = process.env.MISSIONDESK_URL ?? 'http://localhost:5173/missiondesk-ai/';
 
 const genericTicket = `Customer: Alex Rivera
 Department: Operations
@@ -55,14 +55,14 @@ async function main() {
     fullPage: false,
   });
 
-  // Mark steps on shared mailbox flow
-  const workedButtons = page.getByRole('button', { name: 'Worked', exact: true });
+  // Mark steps on shared mailbox flow (post-polish labels: ✓ Worked, ✕ Did Not Work, + New Info)
+  const workedButtons = page.getByRole('button', { name: /Worked/ });
   await workedButtons.nth(0).click();
   await workedButtons.nth(1).click();
   await workedButtons.nth(2).click();
-  await page.getByRole('button', { name: 'Did Not Work', exact: true }).nth(2).click();
-  await page.getByRole('button', { name: 'New Info', exact: true }).nth(3).click();
-  await page.getByPlaceholder('Describe new symptom').fill('OWA shows current mail; desktop cache stale.');
+  await page.getByRole('button', { name: /Did Not Work/ }).nth(2).click();
+  await page.getByRole('button', { name: '+ New Info' }).nth(3).click();
+  await page.getByPlaceholder(/Describe new symptom/).fill('OWA shows current mail; desktop cache stale.');
   await page.getByRole('button', { name: 'Save New Info' }).click();
   await page.getByRole('button', { name: 'Confirm Resolved' }).click();
 
