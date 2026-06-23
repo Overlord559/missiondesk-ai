@@ -1,17 +1,25 @@
 import { AppHeader } from './AppHeader';
 import { MissionDeskVisual } from './MissionDeskVisual';
+import type { AppView } from '../types';
 
 const CAPABILITIES = [
-  'Structured triage & escalation',
-  'SOP generation & audit trails',
-  'Microsoft 365 / Windows / AD workflows',
-  'Human-in-the-loop review',
+  'Ticket parser',
+  'Guided troubleshooting',
+  'Operator action log',
+  'Resolution note writer',
+  'KB draft generator',
+  'Escalation summary',
 ] as const;
 
-export function DashboardHero() {
+interface DashboardHeroProps {
+  view: AppView;
+  onViewChange: (view: AppView) => void;
+}
+
+export function DashboardHero({ view, onViewChange }: DashboardHeroProps) {
   return (
     <div id="screenshot-hero">
-      <AppHeader />
+      <AppHeader view={view} onViewChange={onViewChange} />
 
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
         <div className="mx-auto max-w-[var(--maxw)] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
@@ -21,18 +29,12 @@ export function DashboardHero() {
                 MissionDesk AI
               </h1>
               <p className="mt-1 text-lg font-medium text-[var(--primary)] sm:text-xl">
-                AI Service Desk Cockpit
+                IT Ticket Resolution Copilot
               </p>
 
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--text)] sm:text-base">
-                MissionDesk AI turns IT support tickets into structured triage, resolution steps,
-                SOP drafts, escalation decisions, support metrics, and audit trails.
-              </p>
-
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
-                Built as a portfolio-grade product demo modeled on real Tier 1 support workflows
-                across Microsoft 365, Windows, Active Directory, VPN, printers, and
-                knowledge-base operations.
+                Paste a support ticket, follow a guided troubleshooting path, capture what was
+                tried, and generate ServiceNow-ready resolution notes plus KB drafts.
               </p>
 
               <div
@@ -40,10 +42,11 @@ export function DashboardHero() {
                 className="mt-5 rounded-md border border-[var(--primary)]/20 bg-[var(--primary-soft)] px-4 py-3"
               >
                 <p className="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">
-                  Mock-data demo only
+                  Local mock-data demo
                 </p>
                 <p className="mt-1 text-sm text-[var(--text)]">
-                  No real user data. No external AI calls. No API keys.
+                  No real user data. No ticketing-system integration. No external AI calls. No API
+                  keys.
                 </p>
               </div>
 

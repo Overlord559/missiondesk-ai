@@ -1,10 +1,23 @@
 # MissionDesk AI
 
-**AI Service Desk Cockpit** — enterprise-style IT support operations demo.
+**IT Ticket Resolution Copilot** — paste a ticket, follow a guided troubleshooting path, capture what was tried, and generate ServiceNow-ready resolution notes plus KB drafts.
 
-MissionDesk AI turns IT support tickets into structured triage, resolution steps, SOP drafts, escalation decisions, support metrics, and audit trails — modeled on real Tier 1 workflows across Microsoft 365, Windows, Active Directory, VPN, printers, and knowledge-base operations.
+MissionDesk AI helps IT support specialists turn raw tickets from ServiceNow, Jira, Zendesk, email, or any system into structured triage, step-by-step troubleshooting, action logs, closure notes, and knowledge-base drafts — all running locally with rule-based logic.
 
-**UI direction:** Light enterprise console — product-first header, clean surfaces, semantic success/warning/danger colors. Personal portfolio branding is removed from the in-app header.
+**UI direction:** Light enterprise console — product-first header, semantic success/warning/danger colors, no personal portfolio branding in the app shell.
+
+---
+
+## Core workflow
+
+1. **Paste raw ticket** — large intake box for unstructured ticket text
+2. **Analyze ticket** — local rule-based parser extracts requester, priority, symptoms, category, and more
+3. **Follow resolution path** — guided troubleshooting steps with Worked / Did Not Work / New Info / Skip controls
+4. **Build action log** — operator feedback captured automatically
+5. **Confirm resolution** — generate ServiceNow resolution note, internal work notes, customer closure note
+6. **Export KB draft** — copy/paste-ready knowledge base article
+
+**Ops Dashboard** (secondary tab) preserves the original queue, AI triage, metrics, SOP, escalation, and audit trail views.
 
 ---
 
@@ -12,23 +25,28 @@ MissionDesk AI turns IT support tickets into structured triage, resolution steps
 
 **Project 04 — MissionDesk AI**
 
-AI service-desk cockpit for triaging IT tickets, drafting fixes, generating SOPs, and tracking recurring support issues.
+IT ticket resolution copilot for parsing support tickets, guiding troubleshooting, capturing operator actions, and generating closure notes plus KB drafts.
 
-**Tags:** React · TypeScript · Tailwind · AI Triage · IT Support · SOP Automation · Audit Trail
-
-**Short description:** MissionDesk AI turns messy IT tickets into structured triage, resolution steps, escalation decisions, SOP drafts, and support analytics. Built from real Tier 1 workflows: Microsoft 365, Windows troubleshooting, VPN, account access, printer issues, and user support. Every AI recommendation includes a human approval trail.
+**Tags:** React · TypeScript · Tailwind · IT Support · Ticket Parser · Troubleshooting · KB Automation
 
 ---
 
 ## Features
 
-1. **Ticket Command Center** — three-column layout: queue, ticket detail, AI triage
-2. **AI Triage** — category, urgency, affected system, probable cause, confidence score, recommended action
-3. **Resolution Draft** — user-facing instructions and technician runbook notes
-4. **SOP Builder** — symptoms, resolution steps, escalation trigger, prevention note
-5. **Escalation Engine** — Resolve now, Request more info, Escalate to Tier 2, Security review
-6. **Support Metrics** — open tickets, resolution time, auto-triage count, escalation rate (mock)
-7. **Audit Trail** — ticket received through final action, with human review steps logged
+### Resolution Copilot (primary)
+
+- Raw ticket intake with **Load Sample Ticket** (7 IT scenarios)
+- Rule-based ticket parser (no external AI)
+- Guided troubleshooting path with operator feedback
+- Auto-updating action log
+- Resolution Builder — ServiceNow note, work notes, closure note, escalation summary
+- KB Draft generator with copy buttons
+
+### Operations Dashboard (supporting)
+
+- Ticket Command Center — queue, detail, AI triage
+- Resolution Draft, SOP Builder, Escalation Engine, Audit Trail
+- Support Metrics (mock KPIs)
 
 ---
 
@@ -40,9 +58,9 @@ AI service-desk cockpit for triaging IT tickets, drafting fixes, generating SOPs
 | UI | [React 19](https://react.dev/) |
 | Language | [TypeScript](https://www.typescriptlang.org/) |
 | Styling | [Tailwind CSS v4](https://tailwindcss.com/) |
-| Data | Local mock data in `src/data/tickets.ts` |
+| Data | Local mock data + rule-based parser |
 
-**Not included:** backend, database, auth, payments, API keys, external AI calls.
+**Not included:** backend, database, auth, payments, API keys, external AI calls, ticketing-system integration.
 
 ---
 
@@ -56,7 +74,7 @@ npm run dev
 
 Open http://localhost:5173
 
-Select any ticket in the queue — all panels update together.
+Default view: **Resolve Ticket**. Click **Load Sample Ticket**, then **Analyze Ticket**, mark troubleshooting steps, and **Confirm Resolved**.
 
 ---
 
@@ -64,14 +82,6 @@ Select any ticket in the queue — all panels update together.
 
 ```bash
 npm run build
-```
-
-Production output: `dist/`
-
-Preview production build:
-
-```bash
-npm run preview
 ```
 
 ---
@@ -84,43 +94,36 @@ npm run lint
 
 ---
 
-## Mock data only
+## Mock / rule-based demo
 
-This demo uses **local mock data only**. All AI triage, resolution drafts, SOPs, escalation recommendations, metrics, and audit events are pre-computed sample content.
-
+- All parsing, troubleshooting plans, resolution notes, and KB drafts are **local rule-based logic**
+- Sample tickets include pre-built steps and KB templates for 7 common IT scenarios
 - No real user or company data
-- No OpenAI, Claude, Supabase, Firebase, or other external services
-- No API keys required
+- No ServiceNow, Jira, or Zendesk API integration
+- No OpenAI, Claude, or other external services
 
-A visible trust banner appears in the app UI.
+---
+
+## Future upgrades
+
+- Optional LLM backend for smarter parsing and step adaptation
+- ServiceNow / Jira API integration for live ticket pull/push
+- Authenticated user sessions
+- Saved resolution history
+- Org-specific KB retrieval
 
 ---
 
 ## Screenshot checklist
 
-Capture at **1280×800** (desktop) and **390×844** (mobile). Save to `docs/screenshots/`.
-
-| # | Target | DOM anchor / scroll to | Suggested filename |
-|---|--------|------------------------|-------------------|
-| 1 | Full dashboard (hero + metrics + command center) | `#screenshot-full-dashboard` — scroll to top first | `01-full-dashboard.png` |
-| 2 | Hero + trust banner + capabilities | `#screenshot-hero` | `02-hero-trust-proof.png` |
-| 3 | Support metrics row | `#screenshot-metrics` | `03-metrics.png` |
-| 4 | Selected ticket + AI triage panel | `#screenshot-command-center` — select VPN or MFA ticket | `04-triage.png` |
-| 5 | SOP Builder + Audit Trail | `#screenshot-sop-audit` | `05-sop-audit.png` |
-| 6 | Mobile stacked layout | 390px viewport, full page scroll | `06-mobile-full.png` |
-
-**Tips:** Select **MFA reset needed** for Security review escalation highlight. Select **Printer offline** for Tier 2 escalation.
-
----
-
-## Future improvements
-
-- GitHub repo publish and Cloudflare Pages deploy (with approval)
-- Portfolio case-study page linking to live demo
-- Ticket search and category filters
-- Export SOP as markdown
-- Simulated re-triage animation for live presentations
-- Light/dark theme toggle
+| # | Target | DOM anchor |
+|---|--------|------------|
+| 1 | Hero + copilot positioning | `#screenshot-hero` |
+| 2 | Full copilot workflow | `#screenshot-copilot` |
+| 3 | Resolution builder | `#screenshot-resolution-builder` |
+| 4 | KB draft | `#screenshot-kb-draft` |
+| 5 | Ops dashboard | `#screenshot-full-dashboard` |
+| 6 | Metrics | `#screenshot-metrics` |
 
 ---
 

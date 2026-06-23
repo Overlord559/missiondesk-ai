@@ -8,43 +8,74 @@
 
 ## Current app status
 
-MissionDesk AI v1.3 — **enterprise product UI refactor complete, ready for local launch + screenshots**.
+MissionDesk AI **v2** — **IT Ticket Resolution Copilot workflow complete**.
 
 | Area | Status |
 |------|--------|
-| Core dashboard | Complete — 7 tickets, all panels interactive |
-| Product visual identity | Complete — light enterprise console, MD product header |
-| Semantic color system | Complete — green success, red danger, amber warning, blue primary |
-| Hero / product copy | Complete — product-first overview, mock-data trust note |
-| Screenshot anchors | Complete — all `#screenshot-*` ids preserved |
-| Mobile layout | Responsive — stacked columns, scrollable queue |
-| Project OS docs | Complete |
-| GitHub | Not published yet |
-| Deploy | Not deployed yet |
-| Portfolio integration | Card copy ready — not embedded yet |
+| Resolution Copilot (primary) | Complete — paste, parse, troubleshoot, action log, resolution notes, KB draft |
+| Rule-based ticket parser | Complete — label extraction + 7 sample matchers |
+| Sample tickets | Complete — 7 scenarios with raw text, steps, KB templates |
+| Ops Dashboard (secondary) | Preserved — queue, triage, metrics, SOP, escalation, audit |
+| Enterprise UI | Complete — light console, semantic colors, product-first header |
+| External integrations | None — mock/rule-based only |
+| GitHub / deploy | Not published |
 
 ---
 
-## What changed (enterprise UI refactor)
+## v2 direction
 
-- **Removed personal branding from in-app header** — no ES monogram, Edward Stone, or Developer · AI Builder in product UI
-- **New `AppHeader`** — MissionDesk AI + AI Service Desk Cockpit; status pills: Mock Data Demo, Live Triage, Internal Preview
-- **Light enterprise theme** — `#f4f7fb` background, white panels, slate borders, restrained shadows
-- **Semantic colors** — urgency, metrics, escalation, audit trail, confidence score use green/amber/red/blue consistently
-- **Hero reworked** — product overview copy; portfolio framing moved to secondary line only
-- **Removed dossier/portfolio language** — no "Decision cockpit", "Operator", "Portfolio project 04" in UI
-- **Deleted `PortfolioNav.tsx`** — replaced by `AppHeader.tsx`
-- **MissionDeskVisual** — lighter mini product preview frame with semantic status colors
+MissionDesk AI shifted from a **static AI service desk cockpit** to an **interactive IT ticket resolution copilot**:
+
+- Paste raw ticket → analyze → guided troubleshooting → action log → resolution notes + KB
+- Client-side React state only (no persistence yet)
+- Rule-based parser and generators (no LLM, no API keys)
 
 ---
 
-## Portfolio card copy
+## Primary workflow
 
-**Project 04 — MissionDesk AI**
+1. **Raw Ticket Intake** — paste box + Analyze + Load Sample
+2. **Parsed Ticket Panel** — structured fields from parser
+3. **Resolution Path** — steps with Worked / Did Not Work / New Info / Skip
+4. **Action Log** — auto-updated from step feedback
+5. **Resolution Builder** — ServiceNow note, work notes, closure note, escalation summary + copy
+6. **KB Draft** — full KB article + Copy KB Draft
 
-AI service-desk cockpit for triaging IT tickets, drafting fixes, generating SOPs, and tracking recurring support issues.
+View toggle in header: **Resolve Ticket** | **Ops Dashboard**
 
-**Tags:** React · TypeScript · Tailwind · AI Triage · IT Support · SOP Automation · Audit Trail
+---
+
+## Sample tickets (7)
+
+| Sample | Category |
+|--------|----------|
+| Outlook won't open | Email & Collaboration |
+| VPN connection failed | Network Access |
+| Account locked | Identity & Access |
+| MFA reset needed | Security & Identity |
+| Printer offline | Hardware & Peripherals |
+| Shared drive access denied | File Access & Permissions |
+| Laptop running slow | Endpoint Performance |
+
+Data: `src/data/copilotSamples.ts` + existing `src/data/tickets.ts` for dashboard queue.
+
+---
+
+## Key new files
+
+| Path | Purpose |
+|------|---------|
+| `src/components/CopilotWorkspace.tsx` | Primary workflow orchestration |
+| `src/components/TicketIntake.tsx` | Paste + analyze + sample loader |
+| `src/components/ParsedTicketPanel.tsx` | Structured parser output |
+| `src/components/TroubleshootingPath.tsx` | Guided steps + operator controls |
+| `src/components/ActionLog.tsx` | Action log display |
+| `src/components/ResolutionBuilder.tsx` | Generated closure notes |
+| `src/components/KBDraft.tsx` | KB article draft |
+| `src/components/CopyButton.tsx` | Clipboard copy helper |
+| `src/utils/ticketParser.ts` | Rule-based parser |
+| `src/utils/resolutionGenerator.ts` | Notes + KB generator |
+| `src/data/copilotSamples.ts` | 7 sample raw tickets + steps + KB |
 
 ---
 
@@ -69,25 +100,12 @@ npm run lint
 
 ## Next steps (ordered)
 
-1. **Operator UI review** — desktop 1280px + mobile 375px
-2. **Screenshot capture** — follow README screenshot checklist → `docs/screenshots/`
-3. **GitHub repo** — create remote, push (with approval)
-4. **Deployment** — Cloudflare Pages or Netlify static deploy (with approval)
-5. **Portfolio integration** — case study page linking to live demo URL
-6. **Optional v1.4** — ticket search/filter, SOP markdown export
-
----
-
-## Screenshot capture quick reference
-
-| Anchor | Content |
-|--------|---------|
-| `#screenshot-hero` | MD product header, hero copy, trust note, preview frame |
-| `#screenshot-metrics` | Support Metrics KPI row with semantic colors |
-| `#screenshot-full-dashboard` | Full main dashboard area |
-| `#screenshot-command-center` | Queue + detail + AI triage |
-| `#screenshot-ai-triage` | AI triage panel only |
-| `#screenshot-sop-audit` | Escalation + audit trail row |
+1. **Operator UI review** — full copilot flow on desktop + mobile
+2. **Screenshot capture** — copilot workflow + ops dashboard
+3. **Optional v2.1** — persist session to localStorage
+4. **Optional v3** — LLM backend behind feature flag (with approval)
+5. **GitHub + deploy** — with explicit approval
+6. **Portfolio integration** — case study linking to live demo
 
 ---
 
@@ -96,4 +114,5 @@ npm run lint
 - Push to GitHub
 - Deploy to production
 - Add backend or API keys
+- Claim ServiceNow/Jira integration
 - Edit portfolio repo

@@ -33,3 +33,20 @@ Log of intentional architecture and scope choices.
 | Printer offline | Escalate to Tier 2 |
 | Shared drive access denied | Request more info |
 | Laptop running slow | Resolve now |
+
+---
+
+## 2026-06-23 — v2 Resolution Copilot
+
+| Decision | Choice | Rationale |
+|----------|--------|-----------|
+| Product positioning | IT Ticket Resolution Copilot | More workflow-real for IT support specialist roles; paste-ticket UX |
+| Primary UX | Paste → parse → troubleshoot → resolve → KB | Static dashboard alone insufficient for portfolio utility proof |
+| Parser / generator | Rule-based local logic | No API keys, no backend, believable demo without LLM cost |
+| Session state | Client-side React state only | Simplicity for v2; localStorage deferred |
+| Dashboard | Preserved as secondary "Ops Dashboard" tab | Keeps prior cockpit work; supports screenshots and triage demo |
+| Sample data | 7 copilot samples in `copilotSamples.ts` | Raw ticket text + steps + KB templates per scenario |
+| Ticketing integration | None — copy/paste only | Do not claim ServiceNow/Jira API integration in v2 |
+| LLM | Deferred | Future optional backend behind approval |
+
+**Decision logged:** MissionDesk AI shifted from static dashboard cockpit to interactive IT ticket resolution copilot.
