@@ -4,7 +4,7 @@
 
 MissionDesk AI helps IT support specialists turn raw tickets from ServiceNow, Jira, Zendesk, email, or any system into structured triage, step-by-step troubleshooting, action logs, closure notes, and knowledge-base drafts — all running locally with rule-based logic.
 
-**Status:** v2.1 final polish — product meta fixed, resolution grammar improved, generic fallback expanded, shared mailbox sample added. Ready for screenshots and deploy after validation.
+**Status:** v2.1 — validated locally, screenshots captured, ready for GitHub publish and static deploy (pending operator approval).
 
 **UI direction:** Light enterprise console — product-first header, semantic success/warning/danger colors, no personal portfolio branding in the app shell.
 
@@ -116,7 +116,86 @@ npm run lint
 
 ---
 
-## Screenshot checklist
+## Screenshots
+
+Captured locally at `docs/screenshots/` (2026-06-23). Re-capture after UI changes:
+
+```bash
+npm run dev
+# separate terminal — requires one-time: npm install --no-save playwright && npx playwright install chromium
+node scripts/capture-screenshots.mjs
+```
+
+| # | View | Preview |
+|---|------|---------|
+| 1 | Hero + copilot positioning | ![Hero](docs/screenshots/01-hero.png) |
+| 2 | Ticket intake (shared mailbox sample) | ![Ticket intake](docs/screenshots/02-ticket-intake.png) |
+| 3 | Troubleshooting path + action log | ![Troubleshooting](docs/screenshots/03-troubleshooting-path.png) |
+| 4 | Resolution builder (ServiceNow notes) | ![Resolution builder](docs/screenshots/04-resolution-builder.png) |
+| 5 | KB draft | ![KB draft](docs/screenshots/05-kb-draft.png) |
+| 6 | Generic fallback (unmatched ticket) | ![Generic fallback](docs/screenshots/06-generic-fallback.png) |
+| 7 | Ops dashboard | ![Ops dashboard](docs/screenshots/07-ops-dashboard.png) |
+| 8 | Support metrics | ![Metrics](docs/screenshots/08-metrics.png) |
+| 9 | Mobile (375px) | ![Mobile](docs/screenshots/09-mobile.png) |
+
+**Manual capture anchors** (if automation unavailable): `#screenshot-hero`, `#screenshot-copilot`, `#screenshot-resolution-builder`, `#screenshot-kb-draft`, `#screenshot-full-dashboard`, `#screenshot-metrics` — desktop 1440×900 and mobile 375×812.
+
+---
+
+## GitHub + deploy readiness
+
+**Pre-flight (done):**
+
+- [x] `npm run build` passes
+- [x] `npm run lint` passes
+- [x] Resolve Ticket smoke test (shared mailbox sample)
+- [x] Generic fallback smoke test (5-step plan)
+- [x] Screenshots in `docs/screenshots/`
+- [ ] GitHub repo created and first push (operator approval)
+- [ ] Cloudflare Pages or Netlify deploy (operator approval)
+
+**Recommended GitHub setup** (do not run push until approved):
+
+```powershell
+cd C:\dev\missiondesk-ai
+gh repo create missiondesk-ai --public --source=. --remote=origin --description "IT Ticket Resolution Copilot — local mock-data demo"
+git push -u origin main
+```
+
+If the repo already exists remotely, use `git remote add origin https://github.com/<user>/missiondesk-ai.git` instead.
+
+**Cloudflare Pages (recommended):**
+
+| Setting | Value |
+|---------|--------|
+| Framework preset | Vite |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Node version | 20+ |
+| Environment | none required |
+
+Connect the GitHub repo → deploy on push to `main`. Custom domain optional after smoke test on `*.pages.dev`.
+
+**Netlify (alternative):**
+
+| Setting | Value |
+|---------|--------|
+| Build command | `npm run build` |
+| Publish directory | `dist` |
+| Node version | 20 |
+
+Or drag-and-drop `dist/` after `npm run build` for a one-off preview.
+
+**Post-deploy smoke:**
+
+1. Open live URL → **Resolve Ticket** loads
+2. **Load Sample Ticket** → shared mailbox scenario
+3. **Analyze Ticket** → 6 steps + KB title *Shared mailbox not updating in Outlook desktop*
+4. Toggle **Ops Dashboard** → metrics + queue render
+
+---
+
+## Screenshot checklist (legacy anchors)
 
 | # | Target | DOM anchor |
 |---|--------|------------|
@@ -137,7 +216,7 @@ npm run lint
 | Resolution grammar | `resolutionGenerator.ts` — gerund phrasing, punctuation cleanup, natural closure notes |
 | Generic fallback | Unmatched tickets get 5-step category-aware troubleshooting plans |
 | Shared mailbox sample | Default sample — Jordan Miles / Accounting shared mailbox sync scenario |
-| Validation | `npm run build` and `npm run lint` passing — ready for screenshots/deploy |
+| Validation | `npm run build` and `npm run lint` passing — screenshots captured — ready for GitHub/deploy |
 
 ---
 
