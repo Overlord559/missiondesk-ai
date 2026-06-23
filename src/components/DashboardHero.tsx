@@ -2,13 +2,12 @@ import { AppHeader } from './AppHeader';
 import { MissionDeskVisual } from './MissionDeskVisual';
 import type { AppView } from '../types';
 
-const CAPABILITIES = [
-  'Ticket parser',
-  'Guided troubleshooting',
-  'Operator action log',
-  'Resolution note writer',
-  'KB draft generator',
-  'Escalation summary',
+const WORKFLOW = [
+  'Paste ticket',
+  'Analyze',
+  'Troubleshoot',
+  'Confirm resolved',
+  'Copy notes / KB',
 ] as const;
 
 interface DashboardHeroProps {
@@ -22,42 +21,50 @@ export function DashboardHero({ view, onViewChange }: DashboardHeroProps) {
       <AppHeader view={view} onViewChange={onViewChange} />
 
       <section className="border-b border-[var(--border)] bg-[var(--surface)]">
-        <div className="mx-auto max-w-[var(--maxw)] px-5 py-8 sm:px-8 sm:py-10 lg:py-12">
-          <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+        <div className="mx-auto max-w-[var(--maxw)] px-4 py-5 sm:px-8 sm:py-8 lg:py-9">
+          <div className="grid items-center gap-6 lg:grid-cols-[1fr_minmax(280px,360px)] lg:gap-10">
             <div className="min-w-0">
-              <h1 className="font-display text-3xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-4xl">
-                MissionDesk AI
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
+                IT support operations
+              </p>
+              <h1 className="mt-1 font-display text-2xl font-semibold leading-tight tracking-tight text-[var(--text)] sm:text-3xl">
+                Ticket Resolution Copilot
               </h1>
-              <p className="mt-1 text-lg font-medium text-[var(--primary)] sm:text-xl">
-                IT Ticket Resolution Copilot
+
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-[15px]">
+                Paste a raw ServiceNow-style ticket, follow guided troubleshooting, log what worked,
+                and generate closure notes plus KB drafts — all locally with rule-based logic.
               </p>
 
-              <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-[var(--text)] sm:text-base">
-                Paste a support ticket, follow a guided troubleshooting path, capture what was
-                tried, and generate ServiceNow-ready resolution notes plus KB drafts.
-              </p>
-
-              <div
-                role="note"
-                className="mt-5 rounded-md border border-[var(--primary)]/20 bg-[var(--primary-soft)] px-4 py-3"
+              <ol
+                className="mt-4 flex flex-wrap gap-x-1 gap-y-2 text-xs font-medium text-[var(--text-muted)] sm:text-sm"
+                aria-label="Primary workflow"
               >
-                <p className="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">
-                  Local mock-data demo
-                </p>
-                <p className="mt-1 text-sm text-[var(--text)]">
-                  No real user data. No ticketing-system integration. No external AI calls. No API
-                  keys.
-                </p>
-              </div>
-
-              <ul className="capability-strip mt-5" aria-label="Product capabilities">
-                {CAPABILITIES.map((item) => (
-                  <li key={item}>{item}</li>
+                {WORKFLOW.map((step, i) => (
+                  <li key={step} className="inline-flex items-center gap-1">
+                    <span className="inline-grid h-5 w-5 place-items-center rounded-full bg-[var(--primary-soft)] font-mono text-[10px] font-bold text-[var(--primary)]">
+                      {i + 1}
+                    </span>
+                    <span>{step}</span>
+                    {i < WORKFLOW.length - 1 && (
+                      <span className="mx-1 hidden text-[var(--border-strong)] sm:inline" aria-hidden="true">
+                        →
+                      </span>
+                    )}
+                  </li>
                 ))}
-              </ul>
+              </ol>
+
+              <p
+                role="note"
+                className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] px-3 py-2.5 text-xs text-[var(--text-muted)] sm:text-sm"
+              >
+                <span className="font-semibold text-[var(--text)]">Demo mode.</span> No real user
+                data, no ticketing-system API, no external AI calls.
+              </p>
             </div>
 
-            <div className="relative lg:pt-2">
+            <div className="hidden sm:block lg:pt-1">
               <MissionDeskVisual />
             </div>
           </div>

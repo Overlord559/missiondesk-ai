@@ -20,14 +20,14 @@ function App() {
   const selectedTicket = tickets.find((t) => t.id === selectedId) ?? tickets[0];
 
   return (
-    <div className="min-h-screen bg-[var(--background)]">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--background)]">
       <DashboardHero view={view} onViewChange={setView} />
 
-      <main className="mx-auto max-w-[var(--maxw)] space-y-5 px-5 pb-10 pt-6 sm:px-8">
+      <main className="mx-auto max-w-[var(--maxw)] space-y-5 px-4 pb-10 pt-5 sm:space-y-6 sm:px-8 sm:pt-6">
         {view === 'copilot' ? (
           <CopilotWorkspace />
         ) : (
-          <div id="screenshot-full-dashboard" className="space-y-5">
+          <div id="screenshot-full-dashboard" className="space-y-5 sm:space-y-6">
             <SectionHead
               index="Ops"
               title="Operations Dashboard"
@@ -48,8 +48,8 @@ function App() {
               subtitle="Select a ticket — triage, resolution, SOP, escalation, and audit panels update together"
             >
               <div className="grid gap-4 lg:grid-cols-12">
-                <div className="lg:col-span-3">
-                  <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
+                <div className="min-w-0 lg:col-span-3">
+                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
                     Queue · {tickets.length} open
                   </p>
                   <TicketList
@@ -58,26 +58,26 @@ function App() {
                     onSelect={setSelectedId}
                   />
                 </div>
-                <div className="lg:col-span-5">
-                  <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--text-muted)]">
+                <div className="min-w-0 lg:col-span-5">
+                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[var(--text-muted)]">
                     Ticket detail
                   </p>
-                  <div className="rounded-md border border-[var(--border)] bg-[var(--surface-alt)] p-4">
+                  <div className="rounded-lg border border-[var(--border)] bg-[var(--surface-alt)] p-4 shadow-[var(--shadow-sm)]">
                     <TicketDetail ticket={selectedTicket} />
                   </div>
                 </div>
-                <div id="screenshot-ai-triage" className="lg:col-span-4">
-                  <p className="mb-2 text-[11px] font-medium uppercase tracking-wide text-[var(--primary)]">
+                <div id="screenshot-ai-triage" className="min-w-0 lg:col-span-4">
+                  <p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-[var(--primary)]">
                     AI Triage
                   </p>
-                  <div className="rounded-md border border-[var(--primary)]/20 bg-[var(--primary-soft)] p-4 ring-1 ring-[var(--primary)]/10">
+                  <div className="rounded-lg border border-[var(--primary)]/20 bg-[var(--primary-soft)] p-4 shadow-[var(--shadow-sm)] ring-1 ring-[var(--primary)]/10">
                     <AITriage ticket={selectedTicket} />
                   </div>
                 </div>
               </div>
             </PanelCard>
 
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
               <PanelCard
                 title="Resolution Draft"
                 subtitle="End-user instructions paired with technician runbook notes"
@@ -95,7 +95,7 @@ function App() {
               </PanelCard>
             </div>
 
-            <div id="screenshot-sop-audit" className="grid gap-5 lg:grid-cols-2">
+            <div id="screenshot-sop-audit" className="grid gap-5 lg:grid-cols-2 lg:gap-6">
               <PanelCard
                 title="Escalation Engine"
                 subtitle="Recommended routing path with policy-aware options"
@@ -114,7 +114,7 @@ function App() {
       </main>
 
       <footer className="border-t border-[var(--border)] bg-[var(--surface)] py-4">
-        <p className="text-center text-xs text-[var(--text-muted)]">
+        <p className="px-4 text-center text-xs text-[var(--text-muted)]">
           MissionDesk AI · IT Ticket Resolution Copilot · Mock data only · No external services
         </p>
       </footer>

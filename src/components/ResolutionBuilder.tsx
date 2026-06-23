@@ -7,11 +7,17 @@ interface ResolutionBuilderProps {
 }
 
 export function ResolutionBuilder({ resolution, resolved }: ResolutionBuilderProps) {
-  const sections: { title: string; content: string; copyLabel: string }[] = [
+  const sections: {
+    title: string;
+    content: string;
+    copyLabel: string;
+    badge?: string;
+  }[] = [
     {
       title: 'ServiceNow Resolution Note',
       content: resolution.serviceNowNote,
       copyLabel: 'Copy Resolution Note',
+      badge: 'ServiceNow-ready',
     },
     {
       title: 'Internal Work Notes',
@@ -30,28 +36,42 @@ export function ResolutionBuilder({ resolution, resolved }: ResolutionBuilderPro
       title: 'Escalation Summary',
       content: resolution.escalationSummary,
       copyLabel: 'Copy Escalation Summary',
+      badge: 'Escalation',
     });
   }
 
   return (
     <div className="space-y-4">
       {!resolved && (
-        <p className="rounded-md border border-[var(--warning)]/25 bg-[var(--warning-soft)] px-3 py-2 text-sm text-[var(--warning)]">
-          Draft notes — confirm resolution to finalize closure copy.
+        <p className="flex items-start gap-2 rounded-lg border border-[var(--warning)]/30 bg-[var(--warning-soft)] px-3.5 py-2.5 text-sm text-[var(--warning)]">
+          <span aria-hidden="true">⚠</span>
+          <span>
+            <strong className="font-semibold">Draft mode.</strong> Confirm resolution to finalize
+            customer closure copy.
+          </span>
         </p>
       )}
-      {sections.map(({ title, content, copyLabel }) => (
-        <div
-          key={title}
-          className="rounded-md border border-[var(--border)] bg-[var(--surface-alt)] p-4"
-        >
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-sm font-semibold text-[var(--text)]">{title}</h4>
+      {resolved && (
+        <p className="flex items-center gap-2 rounded-lg border border-[var(--success)]/30 bg-[var(--success-soft)] px-3.5 py-2.5 text-sm text-[var(--success)]">
+          <span aria-hidden="true">✓</span>
+          <span className="font-semibold">Resolution confirmed — notes ready to copy.</span>
+        </p>
+      )}
+
+      {sections.map(({ title, content, copyLabel, badge }) => (
+        <div key={title} className="doc-block">
+          <div className="doc-block__header">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
+              <h4 className="text-sm font-semibold text-[var(--text)]">{title}</h4>
+              {badge && (
+                <span className={`doc-badge ${badge === 'ServiceNow-ready' ? 'doc-badge--snow' : 'doc-badge--kb'}`}>
+                  {badge}
+                </span>
+              )}
+            </div>
             <CopyButton text={content} label={copyLabel} />
           </div>
-          <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--text-muted)]">
-            {content}
-          </pre>
+          <div className="doc-block__body">{content}</div>
         </div>
       ))}
     </div>

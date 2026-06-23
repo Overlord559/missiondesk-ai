@@ -23,12 +23,12 @@ export function SupportMetrics({ metrics }: SupportMetricsProps) {
           return (
             <div
               key={key}
-              className={`rounded-md border px-3 py-2.5 sm:px-4 sm:py-3 ${styles.card}`}
+              className={`rounded-lg border px-3 py-3 shadow-[var(--shadow-sm)] transition-shadow hover:shadow-[var(--shadow-md)] sm:px-4 ${styles.card}`}
             >
-              <p className="text-[11px] leading-tight text-[var(--text-muted)] sm:text-xs">
+              <p className="text-[10px] font-semibold uppercase tracking-wide leading-tight text-[var(--text-muted)] sm:text-[11px]">
                 {label}
               </p>
-              <p className={`mt-1 font-mono text-lg font-semibold sm:text-xl ${styles.value}`}>
+              <p className={`mt-1.5 font-mono text-lg font-bold sm:text-xl ${styles.value}`}>
                 {metrics[key]}
               </p>
             </div>

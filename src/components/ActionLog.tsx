@@ -1,44 +1,83 @@
-import type { ActionLogEntry } from '../types';
-import { actionLogOutcomeLabel, stepOutcomeBadge } from '../utils/styles';
+import type { ActionLogEntry, StepOutcome } from '../types';
+import { actionLogOutcomeLabel } from '../utils/styles';
 
 interface ActionLogProps {
   entries: ActionLogEntry[];
 }
 
+function dotClass(outcome: StepOutcome): string {
+  switch (outcome) {
+    case 'worked':
+      return 'action-timeline__dot action-timeline__dot--worked';
+    case 'failed':
+      return 'action-timeline__dot action-timeline__dot--failed';
+    case 'new_info':
+      return 'action-timeline__dot action-timeline__dot--new_info';
+    case 'skipped':
+      return 'action-timeline__dot action-timeline__dot--skipped';
+    default:
+      return 'action-timeline__dot';
+  }
+}
+
+function badgeClass(outcome: StepOutcome): string {
+  switch (outcome) {
+    case 'worked':
+      return 'border-[var(--success)]/30 bg-[var(--success-soft)] text-[var(--success)]';
+    case 'failed':
+      return 'border-[var(--danger)]/30 bg-[var(--danger-soft)] text-[var(--danger)]';
+    case 'new_info':
+      return 'border-[var(--primary)]/30 bg-[var(--primary-soft)] text-[var(--primary)]';
+    default:
+      return 'border-[var(--border)] bg-[var(--surface-alt)] text-[var(--text-muted)]';
+  }
+}
+
 export function ActionLog({ entries }: ActionLogProps) {
   if (entries.length === 0) {
     return (
-      <p className="rounded-md border border-dashed border-[var(--border)] bg-[var(--surface-alt)] px-4 py-6 text-center text-sm text-[var(--text-muted)]">
-        No actions logged yet. Mark troubleshooting steps to build the action log automatically.
-      </p>
+      <div className="empty-state py-8">
+        <span className="empty-state__icon" aria-hidden="true">
+          📋
+        </span>
+        <p className="text-sm font-medium text-[var(--text)]">Action log empty</p>
+        <p className="max-w-[220px] text-xs leading-relaxed text-[var(--text-muted)]">
+          Mark troubleshooting steps as Worked, Did Not Work, or New Info to build the log
+          automatically.
+        </p>
+      </div>
     );
   }
 
   return (
-    <ul className="space-y-2">
+    <div className="action-timeline">
       {entries.map((entry) => (
-        <li
-          key={entry.id}
-          className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2.5"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-medium text-[var(--text)]">
-              Step {entry.stepNumber}: {entry.action}
-            </span>
-            <span
-              className={`text-[10px] font-semibold uppercase tracking-wide ${stepOutcomeBadge(entry.outcome)}`}
-            >
-              {actionLogOutcomeLabel(entry.outcome)}
-            </span>
+        <div key={entry.id} className="action-timeline__item">
+          <span className={dotClass(entry.outcome)} aria-hidden="true" />
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-3 shadow-[var(--shadow-sm)]">
+            <div className="flex flex-wrap items-start justify-between gap-2">
+              <p className="text-xs font-semibold text-[var(--text)]">
+                Step {entry.stepNumber}
+              </p>
+              <span
+                className={`rounded-full border px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide ${badgeClass(entry.outcome)}`}
+              >
+                {actionLogOutcomeLabel(entry.outcome)}
+              </span>
+            </div>
+            <p className="mt-1.5 text-sm leading-snug text-[var(--text)]">{entry.action}</p>
+            {entry.notes && (
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">{entry.notes}</p>
+            )}
+            <time className="mt-2 block font-mono text-[10px] text-[var(--text-muted)]">
+              {new Date(entry.timestamp).toLocaleTimeString([], {
+                hour: 'numeric',
+                minute: '2-digit',
+              })}
+            </time>
           </div>
-          {entry.notes && (
-            <p className="mt-1 text-xs text-[var(--text-muted)]">{entry.notes}</p>
-          )}
-          <time className="mt-1 block font-mono text-[10px] text-[var(--text-muted)]">
-            {new Date(entry.timestamp).toLocaleTimeString()}
-          </time>
-        </li>
+        </div>
       ))}
-    </ul>
+    </div>
   );
 }

@@ -17,9 +17,9 @@ import { KBDraft } from './KBDraft';
 import { PanelCard } from './PanelCard';
 import { ParsedTicketPanel } from './ParsedTicketPanel';
 import { ResolutionBuilder } from './ResolutionBuilder';
-import { SectionHead } from './SectionHead';
 import { TicketIntake } from './TicketIntake';
 import { TroubleshootingPath } from './TroubleshootingPath';
+import { WorkflowProgress } from './WorkflowProgress';
 
 export function CopilotWorkspace() {
   const [rawText, setRawText] = useState('');
@@ -141,18 +141,23 @@ export function CopilotWorkspace() {
     setGeneratedKB(null);
   }
 
+  const ticketLoaded = rawText.trim().length > 0;
+  const notesReady = analyzed && generatedResolution !== null;
+
   return (
-    <div id="screenshot-copilot" className="space-y-5">
-      <SectionHead
-        index="Resolve"
-        title="Ticket Resolution Copilot"
-        tag="Primary workflow"
-        className="mb-1"
+    <div id="screenshot-copilot" className="space-y-5 sm:space-y-6">
+      <WorkflowProgress
+        ticketLoaded={ticketLoaded}
+        parsed={analyzed}
+        stepsActive={actionLog.length > 0}
+        resolved={resolved}
+        notesReady={notesReady}
       />
 
       <PanelCard
+        stepLabel="Step 1 · Paste / Load Ticket"
         title="Raw Ticket Intake"
-        subtitle="Paste a ticket from any system — MissionDesk parses and guides resolution locally"
+        subtitle="Paste unstructured ticket text or load one of 8 sample scenarios"
       >
         <TicketIntake
           rawText={rawText}
@@ -161,7 +166,7 @@ export function CopilotWorkspace() {
           onLoadSample={handleLoadSample}
         />
         {parseError && (
-          <p className="mt-3 text-sm text-[var(--danger)]" role="alert">
+          <p className="mt-3 rounded-lg border border-[var(--danger)]/30 bg-[var(--danger-soft)] px-3 py-2 text-sm text-[var(--danger)]" role="alert">
             {parseError}
           </p>
         )}
@@ -170,29 +175,27 @@ export function CopilotWorkspace() {
       {analyzed && parsed && (
         <>
           <PanelCard
+            stepLabel="Step 2 · Analyze"
             title="Parsed Ticket"
-            subtitle="Structured fields extracted from raw intake"
+            subtitle="Structured fields extracted from raw intake — verify before troubleshooting"
           >
             <ParsedTicketPanel parsed={parsed} additionalContext={additionalContext} />
           </PanelCard>
 
-          <div className="grid gap-5 lg:grid-cols-3">
-            <div className="lg:col-span-2">
+          <div className="grid gap-5 lg:grid-cols-3 lg:gap-6">
+            <div className="min-w-0 lg:col-span-2">
               <PanelCard
+                stepLabel="Step 3 · Troubleshoot"
                 title="Resolution Path"
-                subtitle="Guided troubleshooting — mark each step as you work the ticket"
+                subtitle="Mark each step as you work the ticket — outcomes feed the action log"
               >
                 <TroubleshootingPath
                   steps={steps}
                   stepFeedback={stepFeedback}
                   onFeedback={handleStepFeedback}
                 />
-                <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border)] pt-4">
-                  <button
-                    type="button"
-                    onClick={handleConfirmResolved}
-                    className="rounded-md bg-[var(--success)] px-4 py-2 text-sm font-medium text-white hover:opacity-90"
-                  >
+                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-4">
+                  <button type="button" onClick={handleConfirmResolved} className="btn btn-success">
                     Confirm Resolved
                   </button>
                   <button
@@ -200,28 +203,28 @@ export function CopilotWorkspace() {
                     onClick={() =>
                       refreshOutputs(parsed, actionLog, activeSample, false, additionalContext)
                     }
-                    className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] hover:bg-[var(--surface-alt)]"
+                    className="btn btn-secondary"
                   >
                     Refresh Draft Notes
                   </button>
-                  <button
-                    type="button"
-                    onClick={handleReset}
-                    className="rounded-md border border-[var(--border)] px-4 py-2 text-sm text-[var(--text-muted)] hover:bg-[var(--surface-alt)]"
-                  >
+                  <button type="button" onClick={handleReset} className="btn btn-ghost">
                     Reset Session
                   </button>
                   {resolved && (
-                    <span className="inline-flex items-center rounded-full border border-[var(--success)]/30 bg-[var(--success-soft)] px-3 py-1 text-xs font-semibold text-[var(--success)]">
-                      Resolved
+                    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--success)]/35 bg-[var(--success-soft)] px-3 py-1 text-xs font-bold text-[var(--success)]">
+                      <span aria-hidden="true">✓</span> Resolved
                     </span>
                   )}
                 </div>
               </PanelCard>
             </div>
 
-            <div>
-              <PanelCard title="Action Log" subtitle="Auto-updated from step feedback">
+            <div className="min-w-0">
+              <PanelCard
+                title="Action Log"
+                subtitle="Timeline updated from step feedback"
+                className="lg:sticky lg:top-[4.5rem]"
+              >
                 <ActionLog entries={actionLog} />
               </PanelCard>
             </div>
@@ -230,8 +233,9 @@ export function CopilotWorkspace() {
           {generatedResolution && (
             <PanelCard
               id="screenshot-resolution-builder"
+              stepLabel="Step 4 · Generate Notes"
               title="Resolution Builder"
-              subtitle="ServiceNow-ready notes generated from ticket context and action log"
+              subtitle="ServiceNow-ready closure notes from ticket context and action log"
             >
               <ResolutionBuilder resolution={generatedResolution} resolved={resolved} />
             </PanelCard>
@@ -240,6 +244,7 @@ export function CopilotWorkspace() {
           {generatedKB && (
             <PanelCard
               id="screenshot-kb-draft"
+              stepLabel="Step 5 · Copy KB"
               title="KB Draft"
               subtitle="Knowledge base article draft for post-resolution publishing"
             >
@@ -247,6 +252,19 @@ export function CopilotWorkspace() {
             </PanelCard>
           )}
         </>
+      )}
+
+      {!analyzed && (
+        <div className="empty-state mx-auto max-w-lg">
+          <span className="empty-state__icon" aria-hidden="true">
+            →
+          </span>
+          <p className="text-sm font-semibold text-[var(--text)]">Ready when you are</p>
+          <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+            Paste a ticket or load a sample, then click <strong>Analyze Ticket</strong> to start the
+            guided resolution path.
+          </p>
+        </div>
       )}
     </div>
   );
