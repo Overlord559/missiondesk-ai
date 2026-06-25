@@ -81,8 +81,17 @@ npm run build
 
 ## External context sources
 
-- Stone Industries OS: `C:\dev\stone-industries-os`
-- Operator Brain: `C:\dev\operator-brain`
-- SaaS Factory: `C:\dev\priv-saas-factory`
+Operator Brain:
+
+`C:\dev\operator-brain\BRAIN_INDEX.md`  
+`C:\dev\operator-brain\current-state.md`
+
+Stone Industries OS / Stone Command Library:
+
+`C:\dev\stone-industries-os\00_SYSTEM\CANONICAL_SOURCE_OF_TRUTH.md`
+
+SaaS Factory: `C:\dev\priv-saas-factory`
 
 Repo-local Project OS is the source of truth **for this repo**.
+
+Do not commit or stage without operator approval.
